@@ -68,7 +68,7 @@ export function formatPromptText(text: string): string {
     }
 
     current = current.replace(/\n*[ \t]*(### (?:SYSTEM|USER|ASSISTANT))[ \t]*\n*/g, '\n\n$1\n');
-    current = current.replace(/(### (?:SYSTEM|USER|ASSISTANT))(?:\n+\s*)+(\1)/g, '$1');
+    current = current.replace(/(### (?:SYSTEM|USER|ASSISTANT))\n\s*\1/g, '$1');
     current = current.replace(/\n{3,}/g, '\n\n');
 
     return current.trim();
